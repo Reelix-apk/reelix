@@ -280,7 +280,14 @@ button, input, textarea, select { font: inherit; color: inherit; }
 
 .lb-cap { margin: 8px auto 0px; padding: 0px 12px; color: rgba(255, 255, 255, 0.72); font-size: 12px; text-align: center; flex-shrink: 0; }
 
-.toast { position: fixed; top: 20px; left: 50%; transform: translateX(-50%); z-index: 60; padding: 8px 16px; border-radius: 999px; font-size: 12px; font-weight: 500; background: rgb(23, 23, 23); color: rgb(255, 255, 255); border: 1px solid rgba(255, 255, 255, 0.15); box-shadow: rgba(0, 0, 0, 0.45) 0px 18px 40px; white-space: nowrap; max-width: 92vw; overflow: hidden; text-overflow: ellipsis; animation: 180ms cubic-bezier(0.22, 1, 0.36, 1) 0s 1 normal both running popUp; }
+@keyframes toastUp {
+  0% { opacity: 0; transform: translate(-50%, 8px) scale(0.97); }
+  100% { opacity: 1; transform: translate(-50%, 0px) scale(1); }
+}
+
+.toast { position: fixed; bottom: calc(102px + env(safe-area-inset-bottom, 0px)); left: 50%; transform: translateX(-50%); z-index: 60; padding: 8px 16px; border-radius: 999px; font-size: 12px; font-weight: 500; background: rgb(23, 23, 23); color: rgb(255, 255, 255); border: 1px solid rgba(255, 255, 255, 0.15); box-shadow: rgba(0, 0, 0, 0.45) 0px 18px 40px; white-space: nowrap; max-width: 92vw; overflow: hidden; text-overflow: ellipsis; text-align: center; pointer-events: none; animation: 180ms cubic-bezier(0.22, 1, 0.36, 1) 0s 1 normal both running toastUp; }
+
+body:has(#homePage.hidden) .toast { bottom: calc(24px + env(safe-area-inset-bottom, 0px)); }
 
 .star-amber { color: rgb(251, 191, 36); fill: rgb(251, 191, 36); }
 
