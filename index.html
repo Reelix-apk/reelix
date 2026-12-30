@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reelix — Download for Android</title>
+  <meta name="description" content="Save, organize, and watch Instagram Reels offline. Private Reels Library — On-Device.">
+  <meta property="og:title" content="Reelix — Download for Android">
+  <meta property="og:description" content="Save, organize, and watch Instagram Reels offline. Private Reels Library — On-Device.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#070708">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+
+<div id="homePage" class="wrap">
+  <nav class="nav">
+    <div class="nav-brand">
+      <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" class="logo-sm" aria-hidden="true"><rect width="200" height="200" rx="40" fill="#000000"></rect><g transform="translate(60, 60) scale(0.80)"><path fill="#FFFFFF" d="M 0,100 L 0,20 L 20,0 L 80,0 L 100,20 L 100,40 L 80,60 L 57,60 L 100,100 L 71,100 L 25,57 L 40,42 L 72,42 L 80,34 L 80,28 L 72,20 L 20,20 L 20,100 Z"></path><path fill="#A855F7" d="M 87,0 L 100,0 L 100,13 Z"></path></g></svg>
+      <span>Reelix</span>
+    </div>
+    <button type="button" class="btn-outline" id="shareBtn">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+      <span>Share</span>
+    </button>
+  </nav>
+
+  <main class="content">
+    <header class="hero">
+      <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" class="logo-hero" aria-hidden="true"><rect width="200" height="200" rx="40" fill="#000000"></rect><g transform="translate(60, 60) scale(0.80)"><path fill="#FFFFFF" d="M 0,100 L 0,20 L 20,0 L 80,0 L 100,20 L 100,40 L 80,60 L 57,60 L 100,100 L 71,100 L 25,57 L 40,42 L 72,42 L 80,34 L 80,28 L 72,20 L 20,20 L 20,100 Z"></path><path fill="#A855F7" d="M 87,0 L 100,0 L 100,13 Z"></path></g></svg>
+      <h1>Reelix</h1>
+      <p>Private Reels Library · On-Device</p>
+    </header>
+
+    <section class="stats" aria-label="App highlights">
+      <button type="button" class="stat stat-btn" id="jumpReviewsBtn">
+        <div class="stat-val tabular">
+          <svg width="16" height="16" viewBox="0 0 24 24" class="star-amber"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+          <span id="heroAvg">4.1</span>
+        </div>
+        <div class="stat-lbl tabular" id="heroRevCount">500+ reviews</div>
+      </button>
+      <div class="stat">
+        <div class="stat-val tabular">10K+</div>
+        <div class="stat-lbl">Downloads</div>
+      </div>
+      <div class="stat">
+        <div class="stat-val tabular">215 KB</div>
+        <div class="stat-lbl">APK Size</div>
+      </div>
+      <div class="stat">
+        <div class="stat-val tabular">v1.8.6</div>
+        <div class="stat-lbl">Version</div>
+      </div>
+      <div class="stat span-2-sm">
+        <div class="stat-val tabular">7–15</div>
+        <div class="stat-lbl">Android</div>
+      </div>
+    </section>
+
+    <section aria-labelledby="shotsTitle">
+      <div class="sec-head" style="margin-bottom:12px">
+        <h2 id="shotsTitle">Screenshots</h2>
+        <span class="muted tabular" style="font-size:12px">6 previews</span>
+      </div>
+      <div class="shots-row" id="shotsRow">
+        <button type="button" class="shot-btn" aria-label="Open screenshot 1: Reelix library home screen"><img src="./screenshots/shot-1.webp" alt="Reelix library home screen" loading="eager"></button>
+        <button type="button" class="shot-btn" aria-label="Open screenshot 2: Reelix collections view"><img src="./screenshots/shot-2.webp" alt="Reelix collections view" loading="lazy"></button>
+        <button type="button" class="shot-btn" aria-label="Open screenshot 3: Reelix offline reel player"><img src="./screenshots/shot-3.webp" alt="Reelix offline reel player" loading="lazy"></button>
+        <button type="button" class="shot-btn" aria-label="Open screenshot 4: Reelix search and filtering"><img src="./screenshots/shot-4.webp" alt="Reelix search and filtering" loading="lazy"></button>
+        <button type="button" class="shot-btn" aria-label="Open screenshot 5: Reelix tag and category manager"><img src="./screenshots/shot-5.webp" alt="Reelix tag and category manager" loading="lazy"></button>
+        <button type="button" class="shot-btn" aria-label="Open screenshot 6: Reelix on-device storage settings"><img src="./screenshots/shot-6.webp" alt="Reelix on-device storage settings" loading="lazy"></button>
+      </div>
+    </section>
+
+    <section class="card about" aria-labelledby="aboutTitle">
+      <div>
+        <h2 id="aboutTitle" style="margin:0;font-size:15px;font-weight:600">About</h2>
+        <p>Save, organize, and watch Instagram Reels offline. Everything stays locally on your device — no login, no ads, and no tracking.</p>
+      </div>
+      <div class="divider tech-grid">
+        <div><div class="k">Version</div><div class="v tabular">1.8.6 (24)</div></div>
+        <div><div class="k">Size</div><div class="v tabular">215 KB</div></div>
+        <div><div class="k">Android</div><div class="v tabular">7.0 – 15</div></div>
+        <div><div class="k">Package</div><div class="v-mono">com.repostcollection.app</div></div>
+      </div>
+      <div class="divider sha-row">
+        <div style="min-width:0">
+          <div class="k">SHA-256</div>
+          <div class="v-mono" title="a7fc783ed45d378092ddc911c4ed853345b4228b5df699dd403836767065a9aa">a7fc783ed45d…67065a9aa</div>
+        </div>
+        <button type="button" class="btn-outline" id="copyShaBtn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <span id="copyShaText">Copy</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="card rev-card" id="reviewsSection" style="scroll-margin-top:80px" aria-labelledby="revHeading">
+      <div class="sec-head">
+        <div style="display:flex;align-items:center;gap:8px;min-width:0">
+          <h2 id="revHeading">Ratings &amp; Reviews</h2>
+          <span class="muted tabular" style="font-size:12px;font-weight:500" id="homeRevBadge">500+</span>
+        </div>
+        <button type="button" class="btn-outline" id="homeWriteBtn">Write a review</button>
+      </div>
+      <div id="homeFormSlot" class="hidden divider"></div>
+      <div class="divider" id="homeSummary"></div>
+      <div class="divider" style="display:flex;flex-direction:column;gap:12px">
+        <ul class="rev-list" id="homeReviewsList"></ul>
+        <button type="button" class="btn-outline" id="showMoreBtn" style="width:100%;padding:10px 16px;font-weight:600">
+          <span>Show more</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </button>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>© 2026 Reelix</span>
+      <span class="tabular">Android APK · v1.8.6</span>
+    </footer>
+  </main>
+
+  <div class="dock-wrap">
+    <div class="dock-inner" id="dockContainer">
+      <div class="dock-menu hidden" id="dockMenu" role="menu">
+        <a href="./Reelix-v1.8.6.apk" download="Reelix-v1.8.6.apk" class="menu-item" id="menuDownloadBtn" role="menuitem">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--site-accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17V3"></path><path d="m6 11 6 6 6-6"></path><path d="M19 21H5"></path></svg>
+          <span>Download APK (215 KB)</span>
+        </a>
+        <button type="button" class="menu-item" id="menuShaBtn" role="menuitem">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--site-muted)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <span>Copy SHA-256</span>
+        </button>
+        <button type="button" class="menu-item" id="menuLinkBtn" role="menuitem">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--site-muted)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
+          <span>Copy Page Link</span>
+        </button>
+      </div>
+      <div class="dock">
+        <div style="display:flex;align-items:center;gap:10px;min-width:0">
+          <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" class="logo-dock" aria-hidden="true"><rect width="200" height="200" rx="40" fill="#000000"></rect><g transform="translate(60, 60) scale(0.80)"><path fill="#FFFFFF" d="M 0,100 L 0,20 L 20,0 L 80,0 L 100,20 L 100,40 L 80,60 L 57,60 L 100,100 L 71,100 L 25,57 L 40,42 L 72,42 L 80,34 L 80,28 L 72,20 L 20,20 L 20,100 Z"></path><path fill="#A855F7" d="M 87,0 L 100,0 L 100,13 Z"></path></g></svg>
+          <div style="min-width:0">
+            <div style="font-size:13px;font-weight:600;line-height:1.2">Reelix</div>
+            <div class="muted tabular" style="font-size:11px;line-height:1.2">v1.8.6 · 215 KB</div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;flex-shrink:0">
+          <button type="button" class="btn-outline btn-icon" id="dockMenuBtn" aria-label="More download options" aria-expanded="false" style="width:36px;height:36px">
+            <svg id="dockChevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="transition:transform 200ms"><polyline points="18 15 12 9 6 15"></polyline></svg>
+          </button>
+          <a href="./Reelix-v1.8.6.apk" download="Reelix-v1.8.6.apk" class="btn-primary dl-btn" id="downloadBtn" style="height:36px;padding:0 16px">
+            <svg class="dl-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17V3"></path><path d="m6 11 6 6 6-6"></path><path d="M19 21H5"></path></svg>
+            <svg class="dl-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            <span>Download</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Dedicated Ratings & Reviews Page -->
+<div id="reviewsPage" class="wrap hidden">
+  <header class="nav">
+    <div class="nav-brand">
+      <button type="button" class="btn-outline btn-icon" id="backBtn" aria-label="Back">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+      </button>
+      <div style="min-width:0">
+        <div style="font-size:14px;font-weight:600;line-height:1.2">Ratings &amp; Reviews</div>
+        <div class="muted tabular" style="font-size:11px;line-height:1.2" id="pageSubCount">Reelix · 500+ reviews</div>
+      </div>
+    </div>
+    <button type="button" class="btn-primary" id="pageWriteBtn">Write a review</button>
+  </header>
+
+  <main class="content" style="padding-top:24px;gap:20px">
+    <section class="card rev-card">
+      <div id="pageSummary"></div>
+      <div id="pageFormSlot" class="hidden divider"></div>
+    </section>
+
+    <section class="card" style="padding:16px;display:flex;flex-direction:column;gap:14px">
+      <div class="controls-row">
+        <div class="search-wrap">
+          <svg class="search-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <input type="search" class="input" id="searchInput" placeholder="Search reviews or names..." aria-label="Search reviews">
+        </div>
+        <select class="select" id="sortSelect" aria-label="Sort reviews">
+          <option value="newest">Newest first</option>
+          <option value="highest">Highest rating</option>
+          <option value="lowest">Lowest rating</option>
+        </select>
+      </div>
+      <div class="chips" id="starChips"></div>
+    </section>
+
+    <section style="display:flex;flex-direction:column;gap:12px">
+      <ul class="rev-list" id="pageReviewsList"></ul>
+      <div class="pag-row">
+        <span class="muted tabular" style="font-size:12px" id="pagInfo"></span>
+        <div style="display:flex;gap:8px" id="pagBtns"></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- Lightbox -->
+<div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Screenshot preview">
+  <div class="lb-top">
+    <span class="tabular" style="font-size:13px;font-weight:500" id="lbCount"></span>
+    <button type="button" class="lb-btn" id="lbClose" aria-label="Close">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+    </button>
+  </div>
+  <div class="lb-mid" id="lbMid">
+    <button type="button" class="lb-btn" id="lbPrev" aria-label="Previous">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>
+    </button>
+    <div class="lb-img-wrap"><img id="lbImg" alt=""></div>
+    <button type="button" class="lb-btn" id="lbNext" aria-label="Next">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+    </button>
+  </div>
+  <p class="lb-cap" id="lbCap"></p>
+</div>
+
+<div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+<script src="./app.js"></script>
+</body>
+</html>
