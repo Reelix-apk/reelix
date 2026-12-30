@@ -306,6 +306,14 @@ button, input, textarea, select { font: inherit; color: inherit; }
   gap: 8px;
 }
 
+.rev-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.rev-action-btn,
 .rev-del-btn {
   background: transparent;
   border: 1px solid var(--site-border);
@@ -317,9 +325,24 @@ button, input, textarea, select { font: inherit; color: inherit; }
   flex-shrink: 0;
 }
 
+.rev-action-btn:hover {
+  color: var(--site-text, #f4f4f5);
+  border-color: var(--site-accent);
+}
+
 .rev-del-btn:hover {
   color: rgb(244, 63, 94);
   border-color: rgba(244, 63, 94, 0.35);
+}
+
+.rev-action-btn:disabled,
+.rev-del-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.rev-edit-form {
+  margin-top: 2px;
 }
 
 .form-note-row {

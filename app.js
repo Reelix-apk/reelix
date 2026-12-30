@@ -6,6 +6,7 @@
   // Public endpoint only — NO secret API key is ever stored in the website
   const SUPPORT_API_URL = 'https://reelix-support-api.onrender.com';
   const STORAGE_KEY = 'reelix_user_reviews_v1';
+  const REVIEW_TOKENS_KEY = 'reelix_review_tokens_v1';
   const BASE_COUNTS = { 5: 295, 4: 90, 3: 35, 2: 30, 1: 50 };
   const SEED_REVIEWS = [
     {
@@ -310,13 +311,42 @@
     } catch (_) {}
   }
 
+  function loadReviewTokens() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(REVIEW_TOKENS_KEY) || '{}');
+      return raw && typeof raw === 'object' ? raw : {};
+    } catch (_) {
+      return {};
+    }
+  }
+
+  function saveReviewTokens(map) {
+    try {
+      localStorage.setItem(REVIEW_TOKENS_KEY, JSON.stringify(map));
+    } catch (_) {}
+  }
+
   let userReviews = loadUserReviews();
+  let reviewTokens = loadReviewTokens();
   let remoteReviews = null;
+  let editingReviewId = null;
   let filterStar = 0;
   let sortMode = 'newest';
   let searchQuery = '';
   let currentPage = 1;
   const PAGE_SIZE = 5;
+
+  function canManageReview(r) {
+    if (!r || !r.id) return false;
+    const id = String(r.id);
+    return id.startsWith('user-') || Boolean(reviewTokens[id]);
+  }
+
+  function rerenderReviews() {
+    updateHeaderStats();
+    renderHomeReviews();
+    if (!$('reviewsPage').classList.contains('hidden')) renderReviewsPage();
+  }
 
   function getAllReviews() {
     if (Array.isArray(remoteReviews) && remoteReviews.length) {
@@ -345,6 +375,13 @@
     return { total, avg };
   }
 
+  function hasLiveOrLocalReviews() {
+    if (Array.isArray(remoteReviews) && remoteReviews.some((r) => !String(r.id).startsWith('seed-'))) {
+      return true;
+    }
+    return userReviews.length > 0;
+  }
+
   function renderSummary(targetEl, activeStar, onPickStar) {
     if (!targetEl) return;
     const c = getCounts();
@@ -356,10 +393,7 @@
       const isAct = activeStar === s ? 'active' : '';
       barsHtml += `<button type="button" class="bar-btn tabular ${isAct}" data-star="${s}"><span class="bar-n">${s}</span><span class="bar-track"><span class="bar-fill" style="display:block;width:${pct}%"></span></span><span class="bar-c">${c[s]}</span></button>`;
     }
-    const hasExtra = Array.isArray(remoteReviews)
-      ? remoteReviews.some((r) => !String(r.id).startsWith('seed-'))
-      : userReviews.length > 0;
-    const lbl = hasExtra ? `${total} reviews` : '500+ reviews';
+    const lbl = hasLiveOrLocalReviews() ? `${total} reviews` : '500+ reviews';
     targetEl.innerHTML = `<div class="summary"><div class="sum-left"><span class="sum-score tabular">${avg}</span><div class="sum-stars">${starsHtml(fullStars, 14)}</div><span class="muted tabular" style="font-size:11px">${lbl}</span></div><div class="sum-bars">${barsHtml}</div></div>`;
     targetEl.querySelectorAll('.bar-btn').forEach((btn) => {
       btn.addEventListener('click', () => onPickStar(Number(btn.dataset.star)));
@@ -367,27 +401,193 @@
   }
 
   function reviewItemHtml(r) {
-    const isUser = r.id && String(r.id).startsWith('user-');
-    const delBtn = isUser
-      ? `<button type="button" class="rev-del-btn" data-del-id="${esc(r.id)}">Delete</button>`
+    const id = String(r.id || '');
+    if (editingReviewId === id) {
+      return `
+        <li class="rev-item">
+          <form class="form rev-edit-form" data-edit-form="${esc(id)}" data-init-rating="${Number(r.rating) || 5}">
+            <div>
+              <span class="field-lbl">Update rating</span>
+              <div class="star-picker" role="radiogroup" aria-label="Rating"></div>
+            </div>
+            <div>
+              <label class="field-lbl">Your name</label>
+              <input type="text" class="input" name="author" maxlength="50" value="${esc(r.author)}" required>
+            </div>
+            <div>
+              <label class="field-lbl">Review</label>
+              <textarea class="textarea" name="text" rows="3" maxlength="400" required>${esc(r.text)}</textarea>
+            </div>
+            <p class="err hidden"></p>
+            <div style="display:flex;gap:8px;justify-content:flex-end">
+              <button type="button" class="btn-outline" data-edit-cancel>Cancel</button>
+              <button type="submit" class="btn-primary">Save</button>
+            </div>
+          </form>
+        </li>
+      `;
+    }
+
+    const actions = canManageReview(r)
+      ? `<div class="rev-actions"><button type="button" class="rev-action-btn" data-edit-id="${esc(id)}">Edit</button><button type="button" class="rev-del-btn" data-del-id="${esc(id)}">Delete</button></div>`
       : '';
+    const editedTag = r.editedAt ? ' · Edited' : '';
     const replyBlock = r.reply
       ? `<div class="support-reply"><span class="support-reply-head">Reelix Support</span><p class="support-reply-text">${esc(r.reply)}</p></div>`
       : '';
-    return `<li class="rev-item"><div><div class="rev-top-row"><div><div class="rev-meta"><span class="rev-author">${esc(r.author)}</span><span class="rev-date tabular">${esc(r.dateLabel)}</span></div><div class="rev-stars" aria-label="${r.rating} out of 5 stars">${starsHtml(r.rating, 14)}</div></div>${delBtn}</div></div><p class="rev-text">${esc(r.text)}</p>${replyBlock}</li>`;
+    return `<li class="rev-item"><div><div class="rev-top-row"><div><div class="rev-meta"><span class="rev-author">${esc(r.author)}</span><span class="rev-date tabular">${esc(r.dateLabel)}${editedTag}</span></div><div class="rev-stars" aria-label="${r.rating} out of 5 stars">${starsHtml(r.rating, 14)}</div></div>${actions}</div></div><p class="rev-text">${esc(r.text)}</p>${replyBlock}</li>`;
   }
 
   function bindDeleteButtons(container) {
     if (!container) return;
-    container.querySelectorAll('[data-del-id]').forEach((btn) => {
+
+    container.querySelectorAll('[data-edit-id]').forEach((btn) => {
       btn.addEventListener('click', () => {
+        editingReviewId = btn.dataset.editId;
+        rerenderReviews();
+      });
+    });
+
+    container.querySelectorAll('[data-edit-form]').forEach((form) => {
+      const id = form.dataset.editForm;
+      let picked = Number(form.dataset.initRating) || 5;
+      const picker = form.querySelector('.star-picker');
+
+      function drawPicker() {
+        picker.innerHTML = [1, 2, 3, 4, 5]
+          .map(
+            (s) =>
+              `<button type="button" class="star-btn" data-s="${s}" aria-label="${s} star">${starSvg(s <= picked, 20)}</button>`
+          )
+          .join('');
+        picker.querySelectorAll('.star-btn').forEach((b) => {
+          b.addEventListener('click', () => {
+            picked = Number(b.dataset.s);
+            drawPicker();
+          });
+        });
+      }
+      drawPicker();
+
+      form.querySelector('[data-edit-cancel]').addEventListener('click', () => {
+        editingReviewId = null;
+        rerenderReviews();
+      });
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const author = form.author.value.trim();
+        const text = form.text.value.trim();
+        const errEl = form.querySelector('.err');
+        if (author.length < 1 || text.length < 4) {
+          errEl.textContent = 'Please enter your name and at least 4 characters.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+
+        const saveBtn = form.querySelector('button[type="submit"]');
+        if (saveBtn) saveBtn.disabled = true;
+
+        if (id.startsWith('user-')) {
+          userReviews = userReviews.map((r) =>
+            r.id === id
+              ? { ...r, author, text, rating: picked, editedAt: new Date().toISOString() }
+              : r
+          );
+          saveUserReviews(userReviews);
+          editingReviewId = null;
+          rerenderReviews();
+          showToast('Review updated');
+          return;
+        }
+
+        const token = reviewTokens[id];
+        if (!token) {
+          if (saveBtn) saveBtn.disabled = false;
+          errEl.textContent = 'Cannot edit this review from this device.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+
+        try {
+          const res = await fetch(
+            `${SUPPORT_API_URL}/api/public/reviews/${encodeURIComponent(id)}`,
+            {
+              method: 'PATCH',
+              headers: {
+                'Content-Type': 'application/json',
+                'X-Review-Token': token
+              },
+              body: JSON.stringify({ author, rating: picked, text })
+            }
+          );
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok || !data.review) {
+            if (saveBtn) saveBtn.disabled = false;
+            errEl.textContent = data.error || 'Could not update review. Please try again.';
+            errEl.classList.remove('hidden');
+            return;
+          }
+          const updated = {
+            ...data.review,
+            date: String(data.review.createdAt || '').slice(0, 10)
+          };
+          remoteReviews = (remoteReviews || []).map((r) => (r.id === id ? updated : r));
+          editingReviewId = null;
+          rerenderReviews();
+          showToast('Review updated');
+        } catch (_) {
+          if (saveBtn) saveBtn.disabled = false;
+          errEl.textContent = 'Network error. Please try again.';
+          errEl.classList.remove('hidden');
+        }
+      });
+    });
+
+    container.querySelectorAll('[data-del-id]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
         const id = btn.dataset.delId;
-        userReviews = userReviews.filter((r) => r.id !== id);
-        saveUserReviews(userReviews);
-        updateHeaderStats();
-        renderHomeReviews();
-        if (!$('reviewsPage').classList.contains('hidden')) renderReviewsPage();
-        showToast('Review deleted');
+        if (!window.confirm('Delete this review?')) return;
+
+        if (id.startsWith('user-')) {
+          userReviews = userReviews.filter((r) => r.id !== id);
+          saveUserReviews(userReviews);
+          if (editingReviewId === id) editingReviewId = null;
+          rerenderReviews();
+          showToast('Review deleted');
+          return;
+        }
+
+        const token = reviewTokens[id];
+        if (!token) {
+          showToast('Cannot delete from this device.');
+          return;
+        }
+
+        btn.disabled = true;
+        try {
+          const res = await fetch(
+            `${SUPPORT_API_URL}/api/public/reviews/${encodeURIComponent(id)}`,
+            {
+              method: 'DELETE',
+              headers: { 'X-Review-Token': token }
+            }
+          );
+          if (!res.ok && res.status !== 404) {
+            btn.disabled = false;
+            showToast('Could not delete review.');
+            return;
+          }
+          delete reviewTokens[id];
+          saveReviewTokens(reviewTokens);
+          remoteReviews = (remoteReviews || []).filter((r) => r.id !== id);
+          if (editingReviewId === id) editingReviewId = null;
+          rerenderReviews();
+          showToast('Review deleted');
+        } catch (_) {
+          btn.disabled = false;
+          showToast('Network error. Try again.');
+        }
       });
     });
   }
@@ -396,9 +596,10 @@
     const c = getCounts();
     const { total, avg } = getTotalAndAvg(c);
     if ($('heroAvg')) $('heroAvg').textContent = avg;
-    const lbl = userReviews.length ? `${total} reviews` : '500+ reviews';
+    const hasExtra = hasLiveOrLocalReviews();
+    const lbl = hasExtra ? `${total} reviews` : '500+ reviews';
     if ($('heroRevCount')) $('heroRevCount').textContent = lbl;
-    if ($('homeRevBadge')) $('homeRevBadge').textContent = userReviews.length ? String(total) : '500+';
+    if ($('homeRevBadge')) $('homeRevBadge').textContent = hasExtra ? String(total) : '500+';
     if ($('pageSubCount')) $('pageSubCount').textContent = `Reelix · ${lbl}`;
   }
 
@@ -622,6 +823,10 @@
               ...data.review,
               date: String(data.review.createdAt || '').slice(0, 10)
             };
+            if (data.ownerToken) {
+              reviewTokens[norm.id] = data.ownerToken;
+              saveReviewTokens(reviewTokens);
+            }
             remoteReviews = [norm, ...(remoteReviews || [])];
             savedRemotely = true;
           }
@@ -647,9 +852,7 @@
 
       slotEl.classList.add('hidden');
       slotEl.innerHTML = '';
-      updateHeaderStats();
-      renderHomeReviews();
-      if (!$('reviewsPage').classList.contains('hidden')) renderReviewsPage();
+      rerenderReviews();
       showToast('Thanks! Your review was posted.');
     });
   }
@@ -660,14 +863,12 @@
       const res = await fetch(`${SUPPORT_API_URL}/api/public/reviews`);
       if (!res.ok) return;
       const data = await res.json();
-      if (data && Array.isArray(data.reviews) && data.reviews.length) {
+      if (data && Array.isArray(data.reviews)) {
         remoteReviews = data.reviews.map((r) => ({
           ...r,
           date: String(r.createdAt || '').slice(0, 10)
         }));
-        updateHeaderStats();
-        renderHomeReviews();
-        if (!$('reviewsPage').classList.contains('hidden')) renderReviewsPage();
+        rerenderReviews();
       }
     } catch (_) {}
   }
