@@ -277,10 +277,38 @@
       openLightbox(lbIdx + 1);
     });
   }
+  const lbWrap = lightbox ? lightbox.querySelector('.lb-img-wrap') : null;
   if ($('lbMid')) {
     $('lbMid').addEventListener('click', (e) => {
-      if (e.target === $('lbMid')) closeLightbox();
+      if (e.target === $('lbMid') || e.target === lbWrap) closeLightbox();
     });
+    let touchStartX = null;
+    let touchStartY = null;
+    $('lbMid').addEventListener(
+      'touchstart',
+      (e) => {
+        if (e.touches.length === 1) {
+          touchStartX = e.touches[0].clientX;
+          touchStartY = e.touches[0].clientY;
+        }
+      },
+      { passive: true }
+    );
+    $('lbMid').addEventListener(
+      'touchend',
+      (e) => {
+        if (touchStartX === null || !e.changedTouches.length) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        const dy = e.changedTouches[0].clientY - touchStartY;
+        touchStartX = null;
+        touchStartY = null;
+        if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+          if (dx < 0) openLightbox(lbIdx + 1);
+          else openLightbox(lbIdx - 1);
+        }
+      },
+      { passive: true }
+    );
   }
 
   document.addEventListener('keydown', (e) => {
