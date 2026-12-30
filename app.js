@@ -740,6 +740,7 @@
 
   function showReviewsPage() {
     $('homePage').classList.add('hidden');
+    if ($('legalPage')) $('legalPage').classList.add('hidden');
     $('reviewsPage').classList.remove('hidden');
     window.scrollTo({ top: 0, behavior: 'instant' });
     renderReviewsPage();
@@ -747,10 +748,74 @@
 
   function showHomePage() {
     $('reviewsPage').classList.add('hidden');
+    if ($('legalPage')) $('legalPage').classList.add('hidden');
     $('homePage').classList.remove('hidden');
+    if (window.location.hash === '#privacy' || window.location.hash === '#terms') {
+      try {
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+      } catch (_) {}
+    }
     window.scrollTo({ top: 0, behavior: 'instant' });
     renderHomeReviews();
   }
+
+  function setLegalTab(tab) {
+    const isTerms = tab === 'terms';
+    if ($('tabPrivacy')) {
+      $('tabPrivacy').classList.toggle('active', !isTerms);
+      $('tabPrivacy').setAttribute('aria-selected', String(!isTerms));
+    }
+    if ($('tabTerms')) {
+      $('tabTerms').classList.toggle('active', isTerms);
+      $('tabTerms').setAttribute('aria-selected', String(isTerms));
+    }
+    if ($('panelPrivacy')) $('panelPrivacy').classList.toggle('hidden', isTerms);
+    if ($('panelTerms')) $('panelTerms').classList.toggle('hidden', !isTerms);
+    if ($('legalPageTitle')) {
+      $('legalPageTitle').textContent = isTerms ? 'Terms & Conditions' : 'Privacy Policy';
+    }
+  }
+
+  function showLegalPage(tab) {
+    if (!$('legalPage')) return;
+    $('homePage').classList.add('hidden');
+    $('reviewsPage').classList.add('hidden');
+    $('legalPage').classList.remove('hidden');
+    setLegalTab(tab);
+    const targetHash = tab === 'terms' ? '#terms' : '#privacy';
+    if (window.location.hash !== targetHash) {
+      try {
+        history.replaceState(null, '', targetHash);
+      } catch (_) {}
+    }
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+
+  if ($('openPrivacyBtn')) {
+    $('openPrivacyBtn').addEventListener('click', (e) => {
+      e.preventDefault();
+      showLegalPage('privacy');
+    });
+  }
+  if ($('openTermsBtn')) {
+    $('openTermsBtn').addEventListener('click', (e) => {
+      e.preventDefault();
+      showLegalPage('terms');
+    });
+  }
+  if ($('tabPrivacy')) {
+    $('tabPrivacy').addEventListener('click', () => showLegalPage('privacy'));
+  }
+  if ($('tabTerms')) {
+    $('tabTerms').addEventListener('click', () => showLegalPage('terms'));
+  }
+  if ($('legalBackBtn')) {
+    $('legalBackBtn').addEventListener('click', showHomePage);
+  }
+  window.addEventListener('hashchange', () => {
+    if (window.location.hash === '#privacy') showLegalPage('privacy');
+    else if (window.location.hash === '#terms') showLegalPage('terms');
+  });
 
   if ($('showMoreBtn')) $('showMoreBtn').addEventListener('click', showReviewsPage);
   if ($('backBtn')) $('backBtn').addEventListener('click', showHomePage);
@@ -911,4 +976,6 @@
   updateHeaderStats();
   renderHomeReviews();
   syncPublicReviews();
+  if (window.location.hash === '#privacy') showLegalPage('privacy');
+  else if (window.location.hash === '#terms') showLegalPage('terms');
 })();

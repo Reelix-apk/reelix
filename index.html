@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./styles.css?v=3">
 </head>
 <body>
 
@@ -120,8 +120,15 @@
     </section>
 
     <footer class="footer">
-      <span>© 2026 Reelix</span>
-      <span class="tabular">Android APK · v1.8.6</span>
+      <div class="footer-top">
+        <span>© 2026 Reelix</span>
+        <span class="tabular">Android APK · v1.8.6</span>
+      </div>
+      <nav class="footer-links" aria-label="Legal">
+        <a href="#privacy" class="footer-link" id="openPrivacyBtn">Privacy Policy</a>
+        <span class="footer-dot" aria-hidden="true">·</span>
+        <a href="#terms" class="footer-link" id="openTermsBtn">Terms &amp; Conditions</a>
+      </nav>
     </footer>
   </main>
 
@@ -210,6 +217,241 @@
   </main>
 </div>
 
+<!-- Dedicated Legal Page (Privacy Policy & Terms & Conditions) -->
+<div id="legalPage" class="wrap hidden">
+  <header class="nav">
+    <div class="nav-brand">
+      <button type="button" class="btn-outline btn-icon" id="legalBackBtn" aria-label="Back">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+      </button>
+      <div style="min-width:0">
+        <div style="font-size:14px;font-weight:600;line-height:1.2" id="legalPageTitle">Privacy Policy</div>
+        <div class="muted tabular" style="font-size:11px;line-height:1.2">Reelix · v1.8.6</div>
+      </div>
+    </div>
+    <span class="muted tabular" style="font-size:11px">Updated 30 Dec 2026</span>
+  </header>
+
+  <main class="content" style="padding-top:20px;gap:16px">
+    <div class="legal-tabs" role="tablist" aria-label="Legal documents">
+      <button type="button" class="legal-tab active" id="tabPrivacy" role="tab" aria-selected="true" aria-controls="panelPrivacy">Privacy Policy</button>
+      <button type="button" class="legal-tab" id="tabTerms" role="tab" aria-selected="false" aria-controls="panelTerms">Terms &amp; Conditions</button>
+    </div>
+
+    <!-- Privacy Policy Panel -->
+    <article class="card legal-card" id="panelPrivacy" role="tabpanel" aria-labelledby="tabPrivacy">
+      <div class="legal-head">
+        <h2>Privacy Policy</h2>
+        <p class="legal-updated">Effective Date: 30 December 2026 · Last Updated: 30 December 2026</p>
+        <p>This Privacy Policy explains how <strong>Reelix</strong> (Android package <span class="v-mono">com.repostcollection.app</span>, version <span class="tabular">1.8.6</span>) and this official download website handle information. We built Reelix with a privacy-first, on-device design so your saved Reels stay under your control.</p>
+      </div>
+
+      <div class="legal-highlights">
+        <div class="legal-pill">No login required</div>
+        <div class="legal-pill">No ads or ad SDKs</div>
+        <div class="legal-pill">On-device library</div>
+        <div class="legal-pill">No SMS / Contacts access</div>
+      </div>
+
+      <section class="legal-sec">
+        <h3>1. Scope of This Policy</h3>
+        <p>This policy covers two separate parts:</p>
+        <ul>
+          <li><strong>Reelix Android App</strong> (<span class="v-mono">com.repostcollection.app</span>) installed on your Android device (Android 7.0 – 15).</li>
+          <li><strong>Reelix Download Website</strong> (<span class="v-mono">reelix-apk.github.io/reelix</span>) used to download the APK and read or post public reviews.</li>
+        </ul>
+      </section>
+
+      <section class="legal-sec">
+        <h3>2. Information Inside the Reelix Android App</h3>
+        <p>The Reelix Android app is designed as a <strong>local, on-device Reels library</strong>:</p>
+        <ul>
+          <li><strong>Saved videos &amp; organization:</strong> Reels you save, collections/folders, tags, thumbnails, and playback preferences are stored strictly inside your device’s storage.</li>
+          <li><strong>No mandatory account:</strong> You do not need to create an account, sign in, or provide your name, email address, or phone number to use the app.</li>
+          <li><strong>No sensitive permissions:</strong> Reelix does not use SMS, Contacts, Call Logs, precise Location, Microphone, or Android Accessibility Services.</li>
+          <li><strong>No advertising or analytics trackers:</strong> The APK does not include advertising SDKs or third-party behavioral tracking SDKs.</li>
+          <li><strong>User-initiated network requests:</strong> When you paste a public Instagram Reel link or share a link into Reelix, your device connects over the internet to retrieve that media for offline viewing. Reelix does not upload your personal library to any Reelix cloud server.</li>
+        </ul>
+      </section>
+
+      <section class="legal-sec">
+        <h3>3. Information Collected on This Website</h3>
+        <p>Unlike the offline Android app, this download website uses a lightweight support backend solely for basic download counting and public user reviews:</p>
+        <ul>
+          <li><strong>Anonymous Download Counter:</strong> When you tap the Download button, the website sends an anonymous request containing the APK version (for example, <span class="v-mono">v1.8.6</span>), timestamp, and a general device platform label inferred from your browser’s User-Agent (such as <span class="v-mono">Android</span>, <span class="v-mono">iOS</span>, <span class="v-mono">Windows</span>, <span class="v-mono">Mac</span>, <span class="v-mono">Linux</span>, or <span class="v-mono">Web</span>). No account, email, phone number, or GPS location is collected for download counts.</li>
+          <li><strong>Public Ratings &amp; Reviews:</strong> If you voluntarily submit a review, we process and publicly display the display name you enter, your star rating (1–5), your review text, the submission/edit date, and any official Reelix Support reply. Please do not include sensitive personal information (such as phone numbers, addresses, passwords, or private links) in public reviews.</li>
+          <li><strong>Spam &amp; Abuse Protection:</strong> To prevent automated spam and abuse, our support API applies short-lived, in-memory IP-based rate limiting. IP addresses used for rate limiting are not shown publicly or attached to public reviews.</li>
+        </ul>
+      </section>
+
+      <section class="legal-sec">
+        <h3>4. Browser Local Storage &amp; Review Ownership Tokens</h3>
+        <p>This website does not use advertising cookies. It uses your browser’s <span class="v-mono">localStorage</span> solely for functional features:</p>
+        <ul>
+          <li><strong>Review ownership token</strong> (<span class="v-mono">reelix_review_tokens_v1</span>): When you submit a review, the server generates a random secret token returned only to your browser. The server stores only a one-way cryptographic <strong>SHA-256 hash</strong> of that token. This allows <em>only you</em> (from the same browser/device) to edit or delete your own review without requiring login. Clearing your browser storage removes that token from your device.</li>
+          <li><strong>Offline review fallback</strong> (<span class="v-mono">reelix_user_reviews_v1</span>): If the network is temporarily unreachable when submitting a review, the entry may be stored locally in your browser so your draft is not lost.</li>
+        </ul>
+      </section>
+
+      <section class="legal-sec">
+        <h3>5. Third-Party Services &amp; Hosting</h3>
+        <p>To operate this website reliably, the following third-party infrastructure providers may receive standard technical request data (such as IP address, browser User-Agent, and requested URL) according to their own privacy policies:</p>
+        <ul>
+          <li><strong>GitHub Pages:</strong> Hosts the static website files and direct APK download (<span class="v-mono">Reelix-v1.8.6.apk</span>).</li>
+          <li><strong>Render:</strong> Hosts the lightweight support API for anonymous download counts and public reviews.</li>
+          <li><strong>Google Fonts:</strong> Serves typography stylesheets (<span class="v-mono">Plus Jakarta Sans</span> and <span class="v-mono">JetBrains Mono</span>).</li>
+        </ul>
+        <p>When you choose to open or fetch links from third-party platforms such as Instagram, those platforms operate independently under their own privacy policies and terms.</p>
+      </section>
+
+      <section class="legal-sec">
+        <h3>6. Data Retention &amp; Security</h3>
+        <ul>
+          <li><strong>On-device app data:</strong> Retained solely on your phone until you delete specific Reels/collections, clear Reelix’s app data in Android Settings, or uninstall the app.</li>
+          <li><strong>Website reviews:</strong> Remain visible until you delete them (using the Delete button in the browser where you posted them) or until they are removed by Reelix moderation.</li>
+          <li><strong>Security measures:</strong> All communication between this website, the support API, and admin tools uses encrypted <strong>HTTPS</strong>. Admin actions are protected by private key verification using one-way SHA-256 hashing and constant-time comparison. However, no internet transmission or electronic storage method is 100% immune from risk.</li>
+        </ul>
+      </section>
+
+      <section class="legal-sec">
+        <h3>7. Your Choices &amp; Privacy Rights</h3>
+        <ul>
+          <li><strong>Edit or delete your review:</strong> Open the website from the same browser where you posted the review and tap <strong>Edit</strong> or <strong>Delete</strong> on your review card.</li>
+          <li><strong>Remove local browser data:</strong> Clear site data/storage for this website in your browser settings.</li>
+          <li><strong>Remove all Android app data:</strong> Delete items inside Reelix, or go to Android <em>Settings → Apps → Reelix → Storage → Clear data</em>, or uninstall the APK.</li>
+          <li><strong>Request removal of older reviews:</strong> If you lost access to your browser token and need a public review removed, submit a request via the public GitHub repository Issues page listed in the Contact section below.</li>
+        </ul>
+      </section>
+
+      <section class="legal-sec">
+        <h3>8. Children’s Privacy</h3>
+        <p>Reelix is not directed at children under 13 (or the minimum age required in your jurisdiction). We do not knowingly collect personal information from children. If a parent or guardian believes a child posted personal information in a public review on this website, please request removal using the Contact section below.</p>
+      </section>
+
+      <section class="legal-sec">
+        <h3>9. Data Selling &amp; International Access</h3>
+        <p>We <strong>do not sell, rent, or trade</strong> your personal information to data brokers or advertisers. Because this website uses global hosting infrastructure (GitHub Pages and Render), website request data may be processed on servers located outside your country of residence.</p>
+      </section>
+
+      <section class="legal-sec">
+        <h3>10. Changes to This Privacy Policy</h3>
+        <p>We may update this Privacy Policy whenever new features or technical changes are introduced. Any revisions will be posted on this page with an updated “Last Updated” date. Continued use of the website or app after updates means you accept the revised policy.</p>
+      </section>
+
+      <section class="legal-sec">
+        <h3>11. Contact &amp; Privacy Requests</h3>
+        <p>For privacy questions, feedback, or review removal requests, you can reach us through:</p>
+        <ul>
+          <li>The <strong>Ratings &amp; Reviews</strong> section on this website (we respond with official Reelix Support replies).</li>
+          <li>Our public repository issue tracker: <a href="https://github.com/Reelix-apk/reelix/issues" target="_blank" rel="noopener noreferrer" class="legal-link">github.com/Reelix-apk/reelix/issues</a></li>
+        </ul>
+      </section>
+    </article>
+
+    <!-- Terms & Conditions Panel -->
+    <article class="card legal-card hidden" id="panelTerms" role="tabpanel" aria-labelledby="tabTerms">
+      <div class="legal-head">
+        <h2>Terms &amp; Conditions</h2>
+        <p class="legal-updated">Effective Date: 30 December 2026 · Last Updated: 30 December 2026</p>
+        <p>Please read these Terms &amp; Conditions carefully before downloading, installing, or using the <strong>Reelix</strong> Android application (<span class="v-mono">com.repostcollection.app</span>) or accessing this official website. By using the website or app, you agree to be bound by these Terms.</p>
+      </div>
+
+      <section class="legal-sec">
+        <h3>1. Acceptance &amp; Eligibility</h3>
+        <p>You must be legally permitted to use internet services and install Android applications under the laws applicable in your country. If you do not agree to any part of these Terms, please do not download the APK or use this website.</p>
+      </section>
+
+      <section class="legal-sec">
+        <h3>2. License &amp; Official APK Distribution</h3>
+        <ul>
+          <li>Subject to these Terms, we grant you a personal, limited, non-exclusive, non-transferable, revocable license to download, install, and use Reelix on Android devices you own or control for lawful, personal, non-commercial use.</li>
+          <li>Only download Reelix from this official website. You can verify the integrity of <span class="v-mono">Reelix-v1.8.6.apk</span> using the published SHA-256 checksum on the Home page before installing.</li>
+          <li>You may not reverse engineer, tamper with, redistribute modified copies pretending to be official Reelix builds, or use the app/website in a way that harms its security or availability.</li>
+        </ul>
+      </section>
+
+      <section class="legal-sec">
+        <h3>3. Acceptable Use &amp; Copyright Responsibility</h3>
+        <p>Reelix is a personal organization and offline viewing utility. You are solely responsible for how you use it and for every link or media file you choose to save or import. You agree that you will:</p>
+        <ul>
+          <li>Save, organize, or view only content that you own, have permission to download, or are legally allowed to store for personal offline viewing under applicable copyright laws.</li>
+          <li>Respect content creators’ intellectual property rights and comply with the Terms of Service of any third-party platform (such as Instagram) whose links you interact with.</li>
+          <li>Never use Reelix for commercial redistribution, unauthorized reposting without credit/permission, copyright infringement, harassment, or any unlawful purpose.</li>
+        </ul>
+      </section>
+
+      <section class="legal-sec">
+        <h3>4. Independence &amp; Third-Party Trademarks</h3>
+        <div class="legal-callout">
+          <strong>Important Notice:</strong> Reelix is an independent application and is <strong>not affiliated with, endorsed by, sponsored by, or officially connected to Instagram or Meta Platforms, Inc.</strong> All third-party names, logos, and trademarks belong to their respective owners.
+        </div>
+        <p>Because external platforms frequently change their formats, policies, or link availability, we cannot guarantee that every external link or third-party feature will work at all times.</p>
+      </section>
+
+      <section class="legal-sec">
+        <h3>5. Website Reviews &amp; User Conduct</h3>
+        <p>When posting a rating or review on this website, you agree <strong>not</strong> to submit content that:</p>
+        <ul>
+          <li>Is spam, automated/bot-generated, misleading, or unrelated to Reelix.</li>
+          <li>Contains hate speech, harassment, threats, defamation, obscenity, or illegal material.</li>
+          <li>Includes personal/private information belonging to yourself or others (phone numbers, addresses, emails, passwords, or private account data).</li>
+          <li>Contains phishing links, malware, or malicious code.</li>
+        </ul>
+        <p>You remain responsible for your submitted reviews. We reserve the right to reply to, moderate, or remove any review that violates these rules or is abusive, without prior notice. Reviews posted from your browser can be edited or deleted directly by you as long as your review ownership token remains stored in that browser.</p>
+      </section>
+
+      <section class="legal-sec">
+        <h3>6. Website Security &amp; Support API</h3>
+        <p>You agree not to attempt unauthorized access, automated scraping, denial-of-service flooding, fake review manipulation, or misuse of the public download and review APIs. Rate limits are enforced to keep the website fair and available for everyone.</p>
+      </section>
+
+      <section class="legal-sec">
+        <h3>7. Privacy</h3>
+        <p>Your use of Reelix and this website is also governed by our <strong>Privacy Policy</strong> (switch to the Privacy Policy tab above). Please review it to understand how on-device app storage, anonymous download counts, and public reviews are handled.</p>
+      </section>
+
+      <section class="legal-sec">
+        <h3>8. Disclaimer of Warranties</h3>
+        <p>The Reelix Android app and this website are provided strictly on an <strong>“AS IS”</strong> and <strong>“AS AVAILABLE”</strong> basis, without warranties of any kind—express or implied—including merchantability, fitness for a particular purpose, error-free operation, uninterrupted availability, or compatibility with every Android device model or third-party platform update.</p>
+      </section>
+
+      <section class="legal-sec">
+        <h3>9. Limitation of Liability</h3>
+        <p>To the maximum extent permitted by applicable law, the developer and maintainers of Reelix shall not be liable for any indirect, incidental, special, consequential, or punitive damages—including loss of data, loss of saved media, device issues, service interruptions, or claims arising from third-party content or platforms—resulting from your use of or inability to use the app or website.</p>
+      </section>
+
+      <section class="legal-sec">
+        <h3>10. Updates, Changes &amp; Discontinuation</h3>
+        <p>We may update, modify, pause, or discontinue any part of the Reelix app, this website, or the support API at any time—including updating APK versions, features, or these Terms. Material updates to these Terms will be reflected on this page with a revised “Last Updated” date. Continued use after changes indicates your acceptance.</p>
+      </section>
+
+      <section class="legal-sec">
+        <h3>11. Termination</h3>
+        <p>You may stop using Reelix at any time by uninstalling the app and discontinuing access to this website. Your license to use the app automatically terminates if you breach these Terms.</p>
+      </section>
+
+      <section class="legal-sec">
+        <h3>12. Severability &amp; Entire Agreement</h3>
+        <p>If any provision of these Terms is found invalid or unenforceable under applicable law, the remaining provisions shall continue in full force and effect. These Terms, together with the Privacy Policy, form the entire agreement between you and Reelix regarding the website and Android app.</p>
+      </section>
+
+      <section class="legal-sec">
+        <h3>13. Governing Law</h3>
+        <p>These Terms are governed by and construed in accordance with the applicable laws of India, without regard to conflict-of-law principles, while respecting mandatory consumer rights applicable in your jurisdiction.</p>
+      </section>
+
+      <section class="legal-sec">
+        <h3>14. Contact &amp; Support</h3>
+        <p>If you have questions about these Terms, bug reports, or legal/takedown inquiries, please contact us via:</p>
+        <ul>
+          <li>The <strong>Ratings &amp; Reviews</strong> section on this website (for general app support and feedback).</li>
+          <li>Our public GitHub repository Issues page: <a href="https://github.com/Reelix-apk/reelix/issues" target="_blank" rel="noopener noreferrer" class="legal-link">github.com/Reelix-apk/reelix/issues</a></li>
+        </ul>
+      </section>
+    </article>
+  </main>
+</div>
+
 <!-- Lightbox -->
 <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Screenshot preview">
   <div class="lb-top">
@@ -232,6 +474,6 @@
 
 <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
-<script src="./app.js"></script>
+<script src="./app.js?v=3"></script>
 </body>
 </html>
