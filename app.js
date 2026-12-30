@@ -3,6 +3,8 @@
 
   const APK_SHA256 =
     'a7fc783ed45d378092ddc911c4ed853345b4228b5df699dd403836767065a9aa';
+  // Public endpoint only — NO secret API key is ever stored in the website
+  const SUPPORT_API_URL = 'https://reelix-support-api.onrender.com';
   const STORAGE_KEY = 'reelix_user_reviews_v1';
   const BASE_COUNTS = { 5: 295, 4: 90, 3: 35, 2: 30, 1: 50 };
   const SEED_REVIEWS = [
@@ -121,8 +123,24 @@
     }, 2200);
   }
 
+  function trackDownload() {
+    if (!SUPPORT_API_URL) return;
+    try {
+      const payload = JSON.stringify({ version: 'v1.8.6' });
+      fetch(`${SUPPORT_API_URL}/api/public/download`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: payload,
+        keepalive: true
+      }).catch(() => {});
+    } catch (_) {}
+  }
+
   if (downloadBtn) {
-    downloadBtn.addEventListener('click', () => showDownloadFeedback());
+    downloadBtn.addEventListener('click', () => {
+      showDownloadFeedback();
+      trackDownload();
+    });
   }
 
   // Dock menu
@@ -153,6 +171,7 @@
     $('menuDownloadBtn').addEventListener('click', () => {
       setDockOpen(false);
       showDownloadFeedback();
+      trackDownload();
     });
   }
 
@@ -292,6 +311,7 @@
   }
 
   let userReviews = loadUserReviews();
+  let remoteReviews = null;
   let filterStar = 0;
   let sortMode = 'newest';
   let searchQuery = '';
@@ -299,12 +319,20 @@
   const PAGE_SIZE = 5;
 
   function getAllReviews() {
+    if (Array.isArray(remoteReviews) && remoteReviews.length) {
+      const seen = new Set(remoteReviews.map((r) => String(r.id)));
+      const rest = [...userReviews, ...SEED_REVIEWS].filter((r) => !seen.has(String(r.id)));
+      return [...remoteReviews, ...rest];
+    }
     return [...userReviews, ...SEED_REVIEWS];
   }
 
   function getCounts() {
     const c = { ...BASE_COUNTS };
-    for (const r of userReviews) {
+    const extra = Array.isArray(remoteReviews)
+      ? remoteReviews.filter((r) => !String(r.id).startsWith('seed-'))
+      : userReviews;
+    for (const r of extra) {
       if (c[r.rating] != null) c[r.rating] += 1;
     }
     return c;
@@ -328,7 +356,10 @@
       const isAct = activeStar === s ? 'active' : '';
       barsHtml += `<button type="button" class="bar-btn tabular ${isAct}" data-star="${s}"><span class="bar-n">${s}</span><span class="bar-track"><span class="bar-fill" style="display:block;width:${pct}%"></span></span><span class="bar-c">${c[s]}</span></button>`;
     }
-    const lbl = userReviews.length ? `${total} reviews` : '500+ reviews';
+    const hasExtra = Array.isArray(remoteReviews)
+      ? remoteReviews.some((r) => !String(r.id).startsWith('seed-'))
+      : userReviews.length > 0;
+    const lbl = hasExtra ? `${total} reviews` : '500+ reviews';
     targetEl.innerHTML = `<div class="summary"><div class="sum-left"><span class="sum-score tabular">${avg}</span><div class="sum-stars">${starsHtml(fullStars, 14)}</div><span class="muted tabular" style="font-size:11px">${lbl}</span></div><div class="sum-bars">${barsHtml}</div></div>`;
     targetEl.querySelectorAll('.bar-btn').forEach((btn) => {
       btn.addEventListener('click', () => onPickStar(Number(btn.dataset.star)));
@@ -340,7 +371,10 @@
     const delBtn = isUser
       ? `<button type="button" class="rev-del-btn" data-del-id="${esc(r.id)}">Delete</button>`
       : '';
-    return `<li class="rev-item"><div><div class="rev-top-row"><div><div class="rev-meta"><span class="rev-author">${esc(r.author)}</span><span class="rev-date tabular">${esc(r.dateLabel)}</span></div><div class="rev-stars" aria-label="${r.rating} out of 5 stars">${starsHtml(r.rating, 14)}</div></div>${delBtn}</div></div><p class="rev-text">${esc(r.text)}</p></li>`;
+    const replyBlock = r.reply
+      ? `<div class="support-reply"><span class="support-reply-head">Reelix Support</span><p class="support-reply-text">${esc(r.reply)}</p></div>`
+      : '';
+    return `<li class="rev-item"><div><div class="rev-top-row"><div><div class="rev-meta"><span class="rev-author">${esc(r.author)}</span><span class="rev-date tabular">${esc(r.dateLabel)}</span></div><div class="rev-stars" aria-label="${r.rating} out of 5 stars">${starsHtml(r.rating, 14)}</div></div>${delBtn}</div></div><p class="rev-text">${esc(r.text)}</p>${replyBlock}</li>`;
   }
 
   function bindDeleteButtons(container) {
@@ -560,7 +594,7 @@
       slotEl.innerHTML = '';
     });
 
-    slotEl.querySelector('form').addEventListener('submit', (e) => {
+    slotEl.querySelector('form').addEventListener('submit', async (e) => {
       e.preventDefault();
       const author = e.target.author.value.trim();
       const text = e.target.text.value.trim();
@@ -570,20 +604,47 @@
         errEl.classList.remove('hidden');
         return;
       }
-      const now = new Date();
-      const months = [
-        'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
-        'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'
-      ];
-      userReviews.unshift({
-        id: 'user-' + Date.now(),
-        author,
-        rating: picked,
-        text,
-        date: now.toISOString().slice(0, 10),
-        dateLabel: `${now.getDate()} ${months[now.getMonth()]} ${now.getFullYear()}`
-      });
-      saveUserReviews(userReviews);
+
+      const submitBtn = slotEl.querySelector('button[type="submit"]');
+      if (submitBtn) submitBtn.disabled = true;
+
+      let savedRemotely = false;
+      try {
+        const res = await fetch(`${SUPPORT_API_URL}/api/public/reviews`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ author, rating: picked, text })
+        });
+        if (res.ok) {
+          const data = await res.json();
+          if (data && data.review) {
+            const norm = {
+              ...data.review,
+              date: String(data.review.createdAt || '').slice(0, 10)
+            };
+            remoteReviews = [norm, ...(remoteReviews || [])];
+            savedRemotely = true;
+          }
+        }
+      } catch (_) {}
+
+      if (!savedRemotely) {
+        const now = new Date();
+        const months = [
+          'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
+          'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'
+        ];
+        userReviews.unshift({
+          id: 'user-' + Date.now(),
+          author,
+          rating: picked,
+          text,
+          date: now.toISOString().slice(0, 10),
+          dateLabel: `${now.getDate()} ${months[now.getMonth()]} ${now.getFullYear()}`
+        });
+        saveUserReviews(userReviews);
+      }
+
       slotEl.classList.add('hidden');
       slotEl.innerHTML = '';
       updateHeaderStats();
@@ -591,6 +652,24 @@
       if (!$('reviewsPage').classList.contains('hidden')) renderReviewsPage();
       showToast('Thanks! Your review was posted.');
     });
+  }
+
+  async function syncPublicReviews() {
+    if (!SUPPORT_API_URL) return;
+    try {
+      const res = await fetch(`${SUPPORT_API_URL}/api/public/reviews`);
+      if (!res.ok) return;
+      const data = await res.json();
+      if (data && Array.isArray(data.reviews) && data.reviews.length) {
+        remoteReviews = data.reviews.map((r) => ({
+          ...r,
+          date: String(r.createdAt || '').slice(0, 10)
+        }));
+        updateHeaderStats();
+        renderHomeReviews();
+        if (!$('reviewsPage').classList.contains('hidden')) renderReviewsPage();
+      }
+    } catch (_) {}
   }
 
   if ($('homeWriteBtn')) {
@@ -602,4 +681,5 @@
 
   updateHeaderStats();
   renderHomeReviews();
+  syncPublicReviews();
 })();
